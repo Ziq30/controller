@@ -1,0 +1,62 @@
+# P3 Buttonless Controller
+**High-Performance, Haptic-First Game Controller (ESP32 / MicroPython)**
+
+The P3 Controller is a professional-grade software-hardware integration developed for the **Professional Skills Portfolio**. This project moves away from traditional front-facing buttons, instead utilizing a capacitive touchscreen and 4 high-tactility rear triggers, all wrapped in a minimalist, tech-forward SaaS aesthetic.
+
+---
+
+## 🚀 Key Features
+* **Dual Haptic Engine:** Independent Left/Right PWM-controlled vibration for immersive feedback.
+* **Soft-Power Management:** 2-second hold logic for safe power-on/off sequences to prevent accidental shutdowns.
+* **Capacitive Touch Interface:** I2C-based coordinate tracking with custom software dead-zone filtering.
+* **Intelligent Battery Monitoring:** Real-time voltage-to-percentage mapping with rapid-blink LED alerts for low battery (<15%).
+* **Vibrant Visuals:** Integrated status signaling using **Vibrant Blue (#00aaff)** for connectivity and Red for power management.
+
+---
+
+## 📂 Project Structure
+| File | Description |
+| :--- | :--- |
+| `main.py` | The system orchestrator; handles the main execution loop and power states. |
+| `models.py` | Hardware abstraction layer (LEDs, Haptics, Buttons, Touch, Battery). |
+| `controller.py` | The "Brain"; handles debouncing, key mapping, and gesture translation. |
+| `config.py` | The source of truth for all GPIO pinouts and hardware thresholds. |
+| `tests.py` | Comprehensive 16-point diagnostic suite for hardware verification. |
+
+---
+
+## 🧪 Comprehensive Diagnostic Suite (`tests.py`)
+To ensure a **Professional Level of Quality**, this repository includes a 16-point test plan to verify every logic and component:
+
+### 1. Physical Interface and Haptics
+* **Back Light Indicators:** Verification of #00aaff Blue and Charging LEDs.
+* **Vibrators (L/R):** Independent and dual-motor pulse testing.
+* **Haptic Intensity:** PWM calibration from light buzz to heavy rumble.
+* **Haptic Timeout:** Safety failsafe to prevent motor burnout.
+
+### 2. Input Logic & Mapping
+* **Trigger Buttons (L1-R2):** Verification of the 4 rear tactile switches.
+* **Touchscreen Sensor:** Raw X/Y capacitive data reading.
+* **Dead Zone & Calibration:** Jitter filtering to prevent "input drift."
+* **Gesture Mapping:** Translation of swipes/taps into game commands.
+* **Dynamic Key Mapping:** Software-side button remapping logic.
+
+### 3. System Power & Reliability
+* **Power Button:** 2-second hold logic for Soft-Power toggle.
+* **Battery Voltage Mapping:** ADC translation into 0–100% user-friendly percentage.
+* **Low Power / Sleep Logic:** Automated LED dimming and CPU frequency management.
+* **Failsafe (Watchdog):** Ensuring automated reboots if the system hangs.
+* **Debug Mode:** Full serial monitor telemetry for real-time troubleshooting.
+
+### 4. Communication
+* **Connectivity & Pairing:** Bluetooth handshake management and pairing animations.
+
+---
+
+## 🛠️ Hardware Setup
+* **Microcontroller:** ESP32 (WROOM-32)
+* **Touch:** GT911 / FT6236 (I2C)
+* **Vibration:** 2x ERM 3V Motors
+* **Status Colors:** Primary: `#00aaff` (Vibrant Blue), Secondary: Navy
+
+---
