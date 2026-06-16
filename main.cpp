@@ -41,7 +41,7 @@
 //  Each button is a circle: centre (CX, CY) + RADIUS
 // ================================================================
 
-#define BTN_RADIUS 55  // shared radius for all buttons
+#define BTN_RADIUS 130  // shared radius for all buttons
 
 // You can add / remove / reposition buttons freely here
 #define BTN_A_X 700
